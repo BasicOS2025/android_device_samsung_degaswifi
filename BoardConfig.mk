@@ -23,7 +23,8 @@ BOARD_KERNEL_IMAGE_NAME := zImage
 TARGET_KERNEL_ARCH := arm
 TARGET_KERNEL_DTB := pxa1088-degaswifi-r01.dtb
 
-# SM-T230 S-Boot expects the legacy 616-byte header and a 2 KiB page layout.
+# PXA1088 S-Boot uses the legacy Android header and a 2 KiB page layout;
+# the six board DTBs are stored in its PXA-DT `dt_size` payload.
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x01000000
