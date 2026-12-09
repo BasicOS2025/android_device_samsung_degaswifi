@@ -69,7 +69,7 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
 DEVICE_MANIFEST_FILE := device/samsung/degaswifi/manifest.xml
 BOARD_SEPOLICY_DIRS += device/samsung/degaswifi/sepolicy
-TARGET_OTA_ASSERT_DEVICE := degas,degaswifi
+TARGET_OTA_ASSERT_DEVICE := degas,degaswifi,SM-T230,SM-T230NU
 AB_OTA_UPDATER := false
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 WITH_DEXPREOPT := false

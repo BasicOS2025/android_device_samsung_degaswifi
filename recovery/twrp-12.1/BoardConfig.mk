@@ -17,7 +17,7 @@ TARGET_BOOTLOADER_BOARD_NAME := PXA1088
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
 
-# The 3.10 kernel is built and validated separately on the VM, then consumed as a prebuilt.
+# The current tree consumes the separately published Linux 3.17 prebuilt; it is not kernel source.
 TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/prebuilt/zImage
 BOARD_KERNEL_IMAGE_NAME := zImage
 TARGET_KERNEL_ARCH := arm
@@ -69,7 +69,7 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
 DEVICE_MANIFEST_FILE := device/samsung/degaswifi/manifest.xml
 BOARD_SEPOLICY_DIRS += device/samsung/degaswifi/sepolicy
-TARGET_OTA_ASSERT_DEVICE := degas,degaswifi
+TARGET_OTA_ASSERT_DEVICE := degas,degaswifi,SM-T230,SM-T230NU
 AB_OTA_UPDATER := false
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 WITH_DEXPREOPT := false
