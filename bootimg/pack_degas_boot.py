@@ -154,9 +154,11 @@ def make_boot_image(kernel, ramdisk, dt_image, board, cmdline):
         base + tags_offset, PAGE_SIZE,
     )
     header[48:48 + len(board_bytes)] = board_bytes
-    header[72:72 + min(len(command), 512)] = command[:512]
-    if len(command) > 512:
-        header[616:616 + len(command) - 512] = command[512:]
+    # Match pxa1088-mkbootimg: reserve the last primary byte for NUL.
+    primary = command[:511]
+    extra = command[511:]
+    header[72:72 + len(primary)] = primary
+    header[616:616 + len(extra)] = extra
 
     digest = hashlib.sha1()
     for payload in (kernel, ramdisk, b"", dt_image):
@@ -198,3 +200,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
