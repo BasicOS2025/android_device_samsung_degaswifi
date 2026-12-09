@@ -1,0 +1,5 @@
+// Empty defaults for test modules omitted by the minimal TWRP manifest.
+cc_defaults { name: "vts_proto_fuzzer_default" }
+cc_defaults { name: "neuralnetworks_utils_defaults" }
+cc_defaults { name: "cts_defaults" }
+java_defaults { name: "cts_support_defaults" }

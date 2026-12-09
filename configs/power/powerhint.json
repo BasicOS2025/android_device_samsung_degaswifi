@@ -1,0 +1,66 @@
+{
+  "Nodes": [
+    {
+      "Name": "CPUMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Values": [
+        "1066000",
+        "312000"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPUMaxFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
+      "Values": [
+        "1066000",
+        "1204666"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GPUMinFreq",
+      "Path": "/sys/class/devfreq/c0400000.gpu/min_freq",
+      "Values": [
+        "416000000",
+        "156000000"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    }
+  ],
+  "Actions": [
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUMinFreq",
+      "Duration": 200,
+      "Value": "1066000"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinFreq",
+      "Duration": 200,
+      "Value": "416000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUMinFreq",
+      "Duration": 5000,
+      "Value": "1066000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUMinFreq",
+      "Duration": 5000,
+      "Value": "416000000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPUMaxFreq",
+      "Duration": 0,
+      "Value": "1066000"
+    }
+  ]
+}

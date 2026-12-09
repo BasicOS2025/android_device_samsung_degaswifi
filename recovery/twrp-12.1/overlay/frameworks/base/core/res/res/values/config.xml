@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Wi-Fi only tablet -->
+    <bool name="config_voice_capable">false</bool>
+    <bool name="config_sms_capable">false</bool>
+
+    <!-- Use plain fade for screen on/off instead of electron-beam shader -->
+    <bool name="config_animateScreenLights">true</bool>
+
+    <!-- SM-T230 has a GP2AP030 light sensor, but no 4.19 driver yet -->
+    <bool name="config_automatic_brightness_available">false</bool>
+    <integer name="config_screenBrightnessSettingMinimum">10</integer>
+    <integer name="config_screenBrightnessSettingMaximum">255</integer>
+    <integer name="config_screenBrightnessSettingDefault">102</integer>
+
+    <!-- 88PM805 jack detection via Linux input SW_HEADPHONE_INSERT -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- Power management -->
+    <bool name="config_enableAutoPowerModes">true</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+
+    <!-- 1 GiB low-RAM tablet without freeform windows: SystemUI crash-loops creating a desk
+         (windowingMode=5) if the Lineage tablet overlay's desktop mode stays on. -->
+    <bool name="config_isDesktopModeSupported">false</bool>
+    <bool name="config_canInternalDisplayHostDesktops">false</bool>
+</resources>

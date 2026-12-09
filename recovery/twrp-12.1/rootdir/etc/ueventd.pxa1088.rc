@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# ueventd permissions for Marvell PXA1088 / Samsung degaswifi (Linux 4.19)
+
+# DRM & GPU (mmp-drm + etnaviv)
+/dev/dri/card*            0666   system     graphics
+/dev/dri/renderD*         0666   system     graphics
+
+# V4L2 Camera (SR200PC20M) & VPU (CODA7542)
+/dev/video0               0660   media       camera
+/dev/video1               0660   mediacodec  camera
+/dev/video2               0660   mediacodec  camera
+/dev/video3               0660   mediacodec  camera
+/dev/video4               0660   mediacodec  camera
+
+# ION: same mode as AOSP ueventd.rc. ION ioctls work on a read-only fd, so
+# world-writable is not needed; none of the pxa-common HALs open /dev/ion.
+/dev/ion                  0664   system     system
+
+# Wi-Fi supplicant monitors rfkill events while running as user wifi.
+/dev/rfkill               0660   wifi       wifi
+
+# IIO Sensors (BMA255)
+/dev/iio:device1          0660   system     system
+
+# Audio (PXA-88PM805)
+/dev/snd/*                0660   system     audio

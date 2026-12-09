@@ -1,0 +1,33 @@
+# SM-T230 stock blobs, extracted from degaswifi-base.zip.
+# Keep SDIO8887 firmware distinct from the SM-T110 SD8777 files.
+system/bin/wlandutservice
+system/etc/firmware/mrvl/SDIO8887_SDIO_SDIO.bin
+system/etc/firmware/mrvl/WlanCalData_ext.conf
+system/etc/firmware/mrvl/bt_cal_data.conf
+system/etc/firmware/mrvl/bt_init_cfg.conf
+system/etc/firmware/mrvl/reg_alpha2
+system/etc/firmware/mrvl/sd8887_uapsta.bin
+system/etc/firmware/mrvl/txpwrlimit_cfg.bin
+system/lib/egl/libEGL_MRVL.so
+system/lib/egl/libGLESv1_CM_MRVL.so
+system/lib/egl/libGLESv2_MRVL.so
+system/lib/hw/audio.primary.mrvl.so
+system/lib/hw/audio_path.adda.mrvl.so
+system/lib/hw/audio_path.fm.mrvl.so
+system/lib/hw/audio_path.hifi.mrvl.so
+system/lib/hw/audio_path.vc.mrvl.so
+system/lib/hw/audio_path.voip.mrvl.so
+system/lib/hw/audio_path.vt.mrvl.so
+system/lib/hw/audio_policy.mrvl.so
+system/lib/hw/bluetooth.default.so
+system/lib/hw/camera.mrvl.so
+system/lib/hw/gralloc.mrvl.so
+system/lib/hw/hwcomposer.mrvl.so
+system/lib/hw/power.mrvl.so
+system/lib/hw/sensors.mrvl.so
+system/lib/libMrvlOmx.so
+system/lib/libbluetooth_jni.so
+system/lib/libstagefright_mrvl_extractor.so
+system/lib/libtwifingr.so
+system/lib/libwifi-service.so
+system/vendor/lib/hw/lights.mrvl.so

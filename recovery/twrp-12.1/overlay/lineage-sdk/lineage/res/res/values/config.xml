@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hardware keys: Home 1 | Back 2 | Menu 4 | Volume 64 -->
+    <integer name="config_deviceHardwareKeys">71</integer>
+    <!-- Keys that may wake the screen: Home 1 | Volume 64 -->
+    <integer name="config_deviceHardwareWakeKeys">65</integer>
+</resources>

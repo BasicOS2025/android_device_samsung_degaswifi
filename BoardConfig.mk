@@ -1,0 +1,79 @@
+BOARD_RAMDISK_USE_XZ := true
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Samsung Galaxy Tab 3 Lite 7.0 Wi-Fi (SM-T230 / degaswifi)
+# PXA1088, 32-bit ARM, legacy single-slot eMMC layout.
+
+include device/samsung/degaswifi/bringup.mk
+
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a9
+TARGET_BOARD_PLATFORM := pxa1088
+TARGET_BOOTLOADER_BOARD_NAME := PXA1088
+TARGET_NO_BOOTLOADER := true
+TARGET_NO_RADIOIMAGE := true
+
+# The current tree consumes the separately published Linux 3.17 prebuilt; it is not kernel source.
+TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/prebuilt/zImage
+BOARD_KERNEL_IMAGE_NAME := zImage
+TARGET_KERNEL_ARCH := arm
+TARGET_KERNEL_DTB := pxa1088-degaswifi-r01.dtb
+
+# SM-T230 S-Boot expects the legacy 616-byte header and a 2 KiB page layout.
+BOARD_KERNEL_BASE := 0x10000000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x01000000
+BOARD_SECOND_OFFSET := 0x00f00000
+BOARD_TAGS_OFFSET := 0x00000100
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 loglevel=7 panic=5 androidboot.hardware=pxa1088 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh
+BOARD_CUSTOM_BOOTIMG := true
+BOARD_CUSTOM_BOOTIMG_MK := device/samsung/degaswifi/bootimg/custom_bootimg.mk
+
+# PIT layout: p15 SYSTEM, p14 CACHE, p16 USERDATA, p4 EFS, p10 BOOT, p9 RECOVERY.
+TARGET_COPY_OUT_VENDOR := system/vendor
+BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1594884096
+BOARD_CACHEIMAGE_PARTITION_SIZE := 360710144
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 5509201920
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_FLASH_BLOCK_SIZE := 131072
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USES_MKE2FS := true
+TARGET_RECOVERY_FSTAB := device/samsung/degaswifi/rootdir/etc/recovery.fstab
+
+# 600x1024 panel mounted in portrait by the bootloader; Android rotates it left.
+TARGET_SCREEN_WIDTH := 600
+TARGET_SCREEN_HEIGHT := 1024
+SF_PRIMARY_DISPLAY_ORIENTATION := 270
+TARGET_USES_HWC2 := true
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+USE_OPENGL_RENDERER := true
+
+# Legacy Marvell HALs use the nl80211 path and the passthrough Gralloc2 fallback.
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+BOARD_HOSTAPD_DRIVER := NL80211
+WIFI_HIDL_FEATURE_DISABLE_AP_MAC_RANDOMIZATION := true
+BOARD_HAVE_BLUETOOTH := true
+BOARD_USES_ALSA_AUDIO := true
+USE_XML_AUDIO_POLICY_CONF := 1
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
+DEVICE_MANIFEST_FILE := device/samsung/degaswifi/manifest.xml
+BOARD_SEPOLICY_DIRS += device/samsung/degaswifi/sepolicy
+TARGET_OTA_ASSERT_DEVICE := degas,degaswifi
+AB_OTA_UPDATER := false
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+WITH_DEXPREOPT := false
+BOARD_ROOT_EXTRA_FOLDERS += metadata
+BOARD_CHARGER_ENABLE_SUSPEND := true
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_LEFT

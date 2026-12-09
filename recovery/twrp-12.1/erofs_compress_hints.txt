@@ -1,0 +1,3 @@
+# Hot pre-compiled code stays uncompressed (mapped directly, no unpacking on the slow A9).
+0 framework/arm/
+0 (SystemUI|Launcher3QuickStep)/oat/

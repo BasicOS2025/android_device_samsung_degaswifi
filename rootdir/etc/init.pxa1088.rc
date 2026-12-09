@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Common init script for Marvell PXA1088 / PXA1088 (Linux 4.19)
+
+import /init.pxa1088.usb.rc
+import /init.degaswifi.rc
+
+# Android 17 prng_seeder hangs without /dev/hw_random; this SoC has no hardware RNG driver.
+on early-init
+    symlink /dev/urandom /dev/hw_random
+
+# No metadata partition. aconfigd (flag storage) fails without a writable /metadata, and
+# system_server then crashes on unknown feature flags. Must run before aconfigd.rc early-init.
+on early-init
+    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0771,uid=0,gid=1000
+    restorecon /metadata
+
+on early-init
+    # Mount debugfs & initialize tracefs permissions early (before /system is mounted)
+    mount debugfs debugfs /sys/kernel/debug
+    chmod 0755 /sys/kernel/debug
+    chmod 0222 /sys/kernel/debug/tracing/trace_marker
+    chmod 0664 /sys/kernel/debug/tracing/tracing_on
+    chmod 0755 /sys/kernel/debug/tracing
+
+    # EFS mount point: / is read-only on 13; /efs is a root symlink to it (BOARD_ROOT_EXTRA_SYMLINKS)
+
+on fs
+    mkdir /mnt/vendor/efs 0771 system system
+    mount_all /fstab.pxa1088
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /fstab.pxa1088
+
+    # Tune VM for 1 GiB RAM + 96 MiB CMA + 512 MiB zram0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+
+on post-fs
+    # Allow hwcomposer (system:graphics) to open sw_sync
+    chmod 0755 /sys/kernel/debug
+    chmod 0755 /sys/kernel/debug/sync
+    chown system graphics /sys/kernel/debug/sync/sw_sync
+    chmod 0660 /sys/kernel/debug/sync/sw_sync
+
+    # Load CODA7542 VPU driver (/dev/video[1-4]) once /vendor/firmware is available
+    insmod /vendor/lib/modules/v4l2-mem2mem.ko
+    insmod /vendor/lib/modules/coda.ko
+
+on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+
+    # Load SD8777 Wi-Fi & BT modules with EFS MAC provisioning
+    start vendor.degaswifi-wifi-bt-setup
+
+    setprop vold.post_fs_data_done 1
+
+on boot
+    # Cpusets ( dual-core Cortex-A9: cpus 0-1 )
+    mkdir /dev/cpuset/camera-daemon 0750 cameraserver cameraserver
+    write /dev/cpuset/camera-daemon/cpus 0-1
+    write /dev/cpuset/camera-daemon/mems 0
+    chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
+    chmod 0664 /dev/cpuset/camera-daemon/tasks
+
+    # Backlight (vx5b3d-backlight)
+    chown system system /sys/class/backlight/vx5b3d-backlight/brightness
+    chmod 0664 /sys/class/backlight/vx5b3d-backlight/brightness
+
+    # CPUFreq (cpufreq-dt / schedutil)
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    write /sys/devices/system/cpu/cpufreq/schedutil/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/schedutil/down_rate_limit_us 60000
+
+    # Devfreq (GC1000 GPU + LPDDR2 DDR)
+    write /sys/class/devfreq/c0400000.gpu/polling_interval 25
+    write /sys/class/devfreq/c0100000.ddr/polling_interval 25
+    chown system system /sys/class/devfreq/c0400000.gpu/min_freq
+    chmod 0664 /sys/class/devfreq/c0400000.gpu/min_freq
+
+    # IIO Accelerometer (bma255)
+    chown system system /sys/bus/iio/devices/iio:device1/in_accel_x_raw
+    chown system system /sys/bus/iio/devices/iio:device1/in_accel_y_raw
+    chown system system /sys/bus/iio/devices/iio:device1/in_accel_z_raw
+    chown system system /sys/bus/iio/devices/iio:device1/sampling_frequency
+    chmod 0664 /sys/bus/iio/devices/iio:device1/sampling_frequency
+
+service charger /charger
+    user root
+    class charger
+    seclabel u:r:charger:s0
+    stdio_to_kmsg
+
+service vendor.degaswifi-wifi-bt-setup /vendor/bin/init.degaswifi.wifi_bt.sh
+    class main
+    user root
+    group root wifi bluetooth
+    oneshot
+    disabled
+
+# After ActivityManager has applied its own extra_free_kbytes
+on property:sys.boot_completed=1
+    # keep a larger reserve: zram allocations failed under load (reboot with YouTube)
+    write /proc/sys/vm/min_free_kbytes 12288
+    write /proc/sys/vm/watermark_scale_factor 100
+    # libperfmgr waits for this before it applies hints
+    setprop vendor.powerhal.init 1

@@ -1,0 +1,11 @@
+# Allow Power HAL to adjust cpufreq scaling_{min,max}_freq and GPU/DDR devfreq min_freq
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+allow hal_power_default sysfs_gpu:dir search;
+allow hal_power_default sysfs_devfreq:dir r_dir_perms;
+allow hal_power_default sysfs_devfreq:file rw_file_perms;
+allow hal_power_default sysfs_devfreq:lnk_file r_file_perms;
+
+# /sys/class/devfreq/<dev> is a symlink in the generic sysfs class directory.
+# Only path traversal is needed there; power.c writes no generic sysfs file.
+allow hal_power_default sysfs:dir search;
+allow hal_power_default sysfs:lnk_file read;

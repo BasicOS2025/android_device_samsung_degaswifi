@@ -1,0 +1,8 @@
+type sysfs_sensors, fs_type, sysfs_type;
+type sysfs_devfreq, fs_type, sysfs_type;
+# sysfs_gpu: declared by the platform policy since Android 12
+# (system/sepolicy/public/file.te)
+type sysfs_rfkill, fs_type, sysfs_type;
+type debugfs_sw_sync, fs_type, debugfs_type;
+
+type sysfs_gpu, fs_type, sysfs_type;
