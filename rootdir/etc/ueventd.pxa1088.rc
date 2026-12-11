@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# ueventd permissions for Marvell PXA1088 / Samsung degaswifi (Linux 4.19)
+# ueventd permissions for Marvell PXA1088 / Samsung degaswifi (Linux 3.17 prebuilt)
 
 # DRM & GPU (mmp-drm + etnaviv)
 /dev/dri/card*            0666   system     graphics

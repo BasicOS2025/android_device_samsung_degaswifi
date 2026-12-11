@@ -62,9 +62,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.example
 
-# Camera app
-PRODUCT_PACKAGES += \
-
 # Rootdir & Init scripts
 PRODUCT_PACKAGES += \
     fstab.pxa1088 \
@@ -187,5 +184,5 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel/power-libperfmgr
 
-# 1 GB / Cortex-A9: SystemUI misses the startup deadline during boot
+# 1 GB / Cortex-A7: SystemUI misses the startup deadline during boot
 PRODUCT_PRODUCT_PROPERTIES += ro.hw_timeout_multiplier=3

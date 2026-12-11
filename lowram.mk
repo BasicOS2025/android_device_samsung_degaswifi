@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Low-RAM & ART/dexopt optimizations for Samsung Galaxy Tab 4 7.0 Wi-Fi (degaswifi)
-# Hardware profile: Dual-core Cortex-A9 (PXA1088), ~962 MiB usable RAM (1 GiB LPDDR2
+# Hardware profile: Cortex-A7 (PXA1088); core count to be verified on hardware, ~962 MiB usable RAM (1 GiB LPDDR2
 # minus carveouts, with 96 MiB shared CMA), 512 MiB zRAM, 1024x600 mdpi display.
 
 # Enable Android Go low-RAM mode in framework, SystemUI, Launcher3, and WebView.
-# Also enables per-app memcg tracking in lmkd (supported by our 4.19 kernel).
+# Also enables per-app memcg tracking in lmkd (requires memcg in the kernel; not yet verified on the 3.17 prebuilt).
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.low_ram=true \
     ro.statsd.enable=false \
@@ -51,10 +51,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_VENDOR_PROPERTIES += \
     dalvik.vm.dex2oat-Xmx=256m
 
-# Build-time ART / dexpreopt optimizations (reduces /system & RAM footprint)
-PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
-PRODUCT_ALWAYS_PREOPT_EXTRACTED_APK := true
-PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
-PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/boot/boot-image-profile.txt
+# Build-time ART options (dexpreopt is disabled via WITH_DEXPREOPT := false in BoardConfig.mk)
 PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true

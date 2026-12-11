@@ -1,4 +1,4 @@
-# Android fstab for Samsung SM-T230 (PXA1088), Linux 3.10.
+# Android fstab for Samsung SM-T230 (PXA1088), Linux 3.17 prebuilt.
 # Keep the stock eMMC partition numbers; this device has no dynamic partitions.
 /dev/block/mmcblk0p10  /boot      emmc  defaults                                      defaults
 /dev/block/mmcblk0p9   /recovery  emmc  defaults                                      defaults

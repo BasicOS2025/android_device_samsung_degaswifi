@@ -1,5 +1,5 @@
-BOARD_RAMDISK_USE_XZ := true
 # SPDX-License-Identifier: GPL-3.0-or-later
+BOARD_RAMDISK_USE_XZ := true
 # Samsung Galaxy Tab 4 7.0 Wi-Fi (SM-T230 / degaswifi)
 # PXA1088, 32-bit ARM, legacy single-slot eMMC layout.
 

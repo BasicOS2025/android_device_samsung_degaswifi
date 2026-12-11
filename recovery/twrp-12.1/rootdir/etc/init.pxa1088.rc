@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Common init script for Marvell PXA1088 / PXA1088 (Linux 4.19)
+# Common init script for Marvell PXA1088 (Linux 3.17 prebuilt; 4.19 port is experimental)
 
 import /init.pxa1088.usb.rc
 import /init.degaswifi.rc
@@ -58,7 +58,7 @@ on post-fs-data
     setprop vold.post_fs_data_done 1
 
 on boot
-    # Cpusets ( dual-core Cortex-A9: cpus 0-1 )
+    # Cpusets (cpus 0-1; verify core count on hardware)
     mkdir /dev/cpuset/camera-daemon 0750 cameraserver cameraserver
     write /dev/cpuset/camera-daemon/cpus 0-1
     write /dev/cpuset/camera-daemon/mems 0
