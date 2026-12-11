@@ -17,8 +17,12 @@ TARGET_BOOTLOADER_BOARD_NAME := PXA1088
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
 
-# The current tree consumes the separately published Linux 3.17 prebuilt; it is not kernel source.
+# Opt in to the untested Linux 4.19 PXA1088 port and its matching modules.
+ifeq ($(DEGASWIFI_KERNEL_419),true)
+TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/prebuilt-4.19/zImage
+else
 TARGET_PREBUILT_KERNEL := device/samsung/degaswifi/prebuilt/zImage
+endif
 BOARD_KERNEL_IMAGE_NAME := zImage
 TARGET_KERNEL_ARCH := arm
 TARGET_KERNEL_DTB := pxa1088-degaswifi-r01.dtb

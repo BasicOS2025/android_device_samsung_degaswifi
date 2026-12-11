@@ -19,3 +19,11 @@ LT02_BRINGUP ?= false
 
 # Camera: pxa-common builds the HAL3 camera (camera3) and the 2.4 provider when true.
 PXA_COMMON_HAS_CAMERA ?= true
+
+# Shared before product module selection and BoardConfig kernel selection.
+DEGASWIFI_KERNEL_419 ?= false
+ifneq ($(DEGASWIFI_KERNEL_419),true)
+ifneq ($(DEGASWIFI_KERNEL_419),false)
+$(error DEGASWIFI_KERNEL_419 must be true or false)
+endif
+endif

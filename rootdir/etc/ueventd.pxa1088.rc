@@ -2,6 +2,9 @@
 #
 # ueventd permissions for Marvell PXA1088 / Samsung degaswifi (Linux 3.17 prebuilt)
 
+# Stock SD8887 firmware and calibration are installed under /vendor/etc/firmware.
+firmware_directories /vendor/etc/firmware/
+
 # DRM & GPU (mmp-drm + etnaviv)
 /dev/dri/card*            0666   system     graphics
 /dev/dri/renderD*         0666   system     graphics

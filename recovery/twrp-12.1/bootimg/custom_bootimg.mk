@@ -2,7 +2,11 @@
 # Samsung SM-T230 PXA1088 boot image packer, using the public XDA PXA-DT layout.
 
 LT02_MKBOOTIMG := device/samsung/degaswifi/recovery/twrp-12.1/bootimg/pack_degas_boot.py
+ifeq ($(DEGASWIFI_KERNEL_419),true)
+LT02_DTB_DIR := device/samsung/degaswifi/prebuilt-4.19
+else
 LT02_DTB_DIR := device/samsung/degaswifi/prebuilt
+endif
 LT02_DTBS := \
     $(LT02_DTB_DIR)/pxa1088-degaswifi-r01.dtb \
     $(LT02_DTB_DIR)/pxa1088-degaswifi-r02.dtb \

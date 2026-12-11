@@ -4,7 +4,11 @@
 # XDA SM-T230NU bring-up. No stock boot image template is needed.
 
 LT02_MKBOOTIMG := device/samsung/degaswifi/bootimg/pack_degas_boot.py
+ifeq ($(DEGASWIFI_KERNEL_419),true)
+LT02_DTB_DIR := device/samsung/degaswifi/prebuilt-4.19
+else
 LT02_DTB_DIR := device/samsung/degaswifi/prebuilt
+endif
 LT02_DTBS := \
     $(LT02_DTB_DIR)/pxa1088-degaswifi-r01.dtb \
     $(LT02_DTB_DIR)/pxa1088-degaswifi-r02.dtb \

@@ -132,6 +132,17 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, vendor/samsung/degaswifi/degaswifi-vendor.mk)
 $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)
 
+# Modules must match the selected 4.19 zImage (same build and modversions).
+ifeq ($(DEGASWIFI_KERNEL_419),true)
+PRODUCT_COPY_FILES += \
+    device/samsung/degaswifi/prebuilt-4.19/modules/btmrvl.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/btmrvl.ko \
+    device/samsung/degaswifi/prebuilt-4.19/modules/btmrvl_sdio.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/btmrvl_sdio.ko \
+    device/samsung/degaswifi/prebuilt-4.19/modules/coda.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/coda.ko \
+    device/samsung/degaswifi/prebuilt-4.19/modules/v4l2-mem2mem.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/v4l2-mem2mem.ko \
+    device/samsung/degaswifi/prebuilt-4.19/modules/mwifiex.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/mwifiex.ko \
+    device/samsung/degaswifi/prebuilt-4.19/modules/mwifiex_sdio.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/mwifiex_sdio.ko
+endif
+
 # Recovery init script (USB configfs/adb): installed into the recovery ramdisk
 # root by the init.recovery.pxa1088.rc module (rootdir/Android.mk).
 

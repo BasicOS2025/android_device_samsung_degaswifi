@@ -1,7 +1,7 @@
 #!/vendor/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Load Marvell SD8777 Wi-Fi (mwifiex_sdio) and Bluetooth (btmrvl_sdio) modules
+# Load Marvell SD8887 Wi-Fi (mwifiex_sdio) and Bluetooth (btmrvl_sdio) modules
 # with MAC addresses provisioned from /efs.
 
 WIFI_CACHE=/data/vendor/wifi/mac.info
@@ -58,9 +58,15 @@ else
     chown bluetooth:bluetooth "$BT_CACHE"
 fi
 
-# Load Wi-Fi driver (downloads mrvl/sd8777_uapsta.bin + cal_data.conf)
-insmod /vendor/lib/modules/mwifiex.ko cal_data_cfg=mrvl/cal_data.conf
-insmod /vendor/lib/modules/mwifiex_sdio.ko
+# The upstream 4.19 SD8887 driver requests mrvl/sd8887_uapsta.bin.
+if ! insmod /vendor/lib/modules/mwifiex.ko cal_data_cfg=mrvl/WlanCalData_ext.conf; then
+    log -t degaswifi-wifi "Failed to load mwifiex.ko"
+    exit 1
+fi
+if ! insmod /vendor/lib/modules/mwifiex_sdio.ko; then
+    log -t degaswifi-wifi "Failed to load mwifiex_sdio.ko"
+    exit 1
+fi
 
 # rfkill0 is created by the mwifiex probe, so setting its ownership in the
 # early init boot action is too soon. Grant the Wi-Fi HAL access now.
