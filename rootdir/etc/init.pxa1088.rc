@@ -58,9 +58,9 @@ on post-fs-data
     setprop vold.post_fs_data_done 1
 
 on boot
-    # Cpusets (cpus 0-1; verify core count on hardware)
+    # Cpusets (quad-core Cortex-A7: cpus 0-3)
     mkdir /dev/cpuset/camera-daemon 0750 cameraserver cameraserver
-    write /dev/cpuset/camera-daemon/cpus 0-1
+    write /dev/cpuset/camera-daemon/cpus 0-3
     write /dev/cpuset/camera-daemon/mems 0
     chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
     chmod 0664 /dev/cpuset/camera-daemon/tasks
