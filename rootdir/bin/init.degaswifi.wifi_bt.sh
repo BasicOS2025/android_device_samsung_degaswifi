@@ -91,7 +91,14 @@ fi
 i=0
 while [ "$i" -lt 100 ]; do
     if [ -d /sys/class/net/wlan0 ]; then
-        log -t degaswifi-wifi "Wi-Fi interface is already wlan0"
+        # Provision the factory address even when the driver already used wlan0.
+        if /system/bin/ip link set dev wlan0 down; then
+            if ! /system/bin/ip link set dev wlan0 address "$WIFI_MAC"; then
+                log -t degaswifi-wifi "Failed to set Wi-Fi MAC on wlan0"
+            fi
+        else
+            log -t degaswifi-wifi "Failed to bring wlan0 down for MAC provisioning"
+        fi
         break
     fi
     if [ -d /sys/class/net/mlan0 ]; then
