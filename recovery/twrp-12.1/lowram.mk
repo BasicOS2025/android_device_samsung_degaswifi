@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Low-RAM & ART/dexopt optimizations for Samsung Galaxy Tab 3 Lite 7.0 Wi-Fi (degaswifi)
+# Low-RAM & ART/dexopt optimizations for Samsung Galaxy Tab 4 7.0 Wi-Fi (degaswifi)
 # Hardware profile: Dual-core Cortex-A9 (PXA1088), ~962 MiB usable RAM (1 GiB LPDDR2
 # minus carveouts, with 96 MiB shared CMA), 512 MiB zRAM, 1024x600 mdpi display.
 

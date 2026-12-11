@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# LineageOS 24 for Samsung Galaxy Tab 3 Lite Wi-Fi (SM-T230 / degaswifi).
+# LineageOS 24 for Samsung Galaxy Tab 4 7.0 Wi-Fi (SM-T230 / degaswifi).
 PRODUCT_ENABLE_UFFD_GC := false
 TARGET_EXCLUDES_AUDIOFX := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)

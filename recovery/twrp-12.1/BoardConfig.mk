@@ -1,6 +1,6 @@
 BOARD_RAMDISK_USE_XZ := true
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Samsung Galaxy Tab 3 Lite 7.0 Wi-Fi (SM-T230 / degaswifi)
+# Samsung Galaxy Tab 4 7.0 Wi-Fi (SM-T230 / degaswifi)
 # PXA1088, 32-bit ARM, legacy single-slot eMMC layout.
 
 include device/samsung/degaswifi/bringup.mk

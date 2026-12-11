@@ -1,7 +1,7 @@
 PRODUCT_SHIPPING_API_LEVEL := 19
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Device configuration for Samsung Galaxy Tab 3 Lite 7.0 (SM-T230 / degaswifi)
+# Device configuration for Samsung Galaxy Tab 4 7.0 (SM-T230 / degaswifi)
 
 # Power hints (touch and launch boost)
 PRODUCT_COPY_FILES += \
