@@ -5,19 +5,17 @@
 # Included by both BoardConfig.mk (kernel command line) and device.mk
 # (properties), because product makefiles are evaluated before BoardConfig.mk.
 #
-# LT02_BRINGUP := true  (default while the port is in bring-up)
-#   - SELinux permissive (androidboot.selinux=permissive; only honoured by
-#     init on eng/userdebug builds)
-#   - unauthenticated ADB (ro.adb.secure=0), ADB enabled on USB by default
-#     and re-enabled on every boot of a debuggable build
+# LT02_BRINGUP := true  (explicit opt-in for eng/userdebug builds)
+#   - unauthenticated ADB (ro.adb.secure=0) and USB ADB enabled by default
+#   - no effect on user builds
 #
 # LT02_BRINGUP := false
-#   - SELinux enforcing (the sepolicy is NOT complete yet, expect denials)
 #   - ADB authentication as configured by the LineageOS build type
 #   - ADB on USB only as the build system and the user's settings decide
+#   - SELinux policy still needs hardware and CTS verification
 #
-# To leave bring-up mode, flip this one line (or export LT02_BRINGUP=false).
-LT02_BRINGUP ?= true
+# Enable bring-up explicitly with LT02_BRINGUP=true when debugging.
+LT02_BRINGUP ?= false
 
 # Camera: pxa-common builds the HAL3 camera (camera3) and the 2.4 provider when true.
 PXA_COMMON_HAS_CAMERA ?= true

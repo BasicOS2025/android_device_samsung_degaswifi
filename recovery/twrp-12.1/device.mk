@@ -25,11 +25,13 @@ include device/samsung/degaswifi/bringup.mk
 # LineageOS build type decides ro.adb.secure, and the build system already
 # enables ADB by default on debuggable (eng/userdebug) builds.
 ifeq ($(LT02_BRINGUP),true)
+ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0
 
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.usb.config=adb
+endif
 endif
 
 # System properties
