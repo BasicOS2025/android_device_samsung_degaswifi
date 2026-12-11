@@ -10,4 +10,4 @@
 # External media and USB storage.
 /devices/platform/soc/d4200000.axi/d4280000.sdh/mmc_host/mmc1* auto auto defaults voldmanaged=sdcard1:auto
 /devices/platform/soc/d4200000.axi/d4208000.usb* auto auto defaults voldmanaged=usbdisk:auto
-/dev/block/zram0 none swap defaults zramsize=536870912 max_comp_streams=2
+/dev/block/zram0 none swap defaults zramsize=536870912,max_comp_streams=2
