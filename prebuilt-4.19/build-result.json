@@ -1,0 +1,77 @@
+{
+  "returncode": 0,
+  "hardware_tested": false,
+  "cdd_compliance": "unverified",
+  "artifacts": {
+    "zImage": {
+      "bytes": 5209920,
+      "sha256": "a0d60ea73bde9ecaea43123c29580e266523b4b0ce5a9fa1c0b61a03a9b1dace"
+    },
+    "pxa1088-degaswifi-r01.dtb": {
+      "bytes": 53777,
+      "sha256": "bd731427386e15f521564d3d0e6e325cca5f01c6f37d7c03366ab7924a7f5e39"
+    },
+    "pxa1088-degaswifi-r02.dtb": {
+      "bytes": 53777,
+      "sha256": "579a682ccb4f409dc8f8433c2502d96f070215b6d86bfa512ba97e77145fabd4"
+    },
+    "pxa1088-degaswifi-r03.dtb": {
+      "bytes": 53777,
+      "sha256": "bc7da0b0508f4cb0df1e516d673d82a2c561697777022f3c0073d219888cad26"
+    },
+    "pxa1088-degaswifiusa-r01.dtb": {
+      "bytes": 53949,
+      "sha256": "781fda2f36f66057904574627eaebefc1043d7781e12ed8b5314a1b40287e7ac"
+    },
+    "pxa1088-degaswifiusa-r02.dtb": {
+      "bytes": 53949,
+      "sha256": "f037967e476ea79c76ab2909719d09425b4423e806967c1feef1bd0f154eec4a"
+    },
+    "pxa1088-degaswifiusa-r03.dtb": {
+      "bytes": 53949,
+      "sha256": "5e543d7e1c6cb84a7050b61614c3ec93d435d417491eb970917ba2d348b5021d"
+    },
+    "modules/btmrvl.ko": {
+      "bytes": 25292,
+      "sha256": "55e2f6a82312bd59b32a1eccc57ba12d4bb61f19aa95d416b36f73688deebdcd",
+      "vermagic": "4.19.325-goyawifi+ SMP preempt mod_unload modversions ARMv7 p2v8",
+      "depends": "",
+      "firmware": ""
+    },
+    "modules/btmrvl_sdio.ko": {
+      "bytes": 33576,
+      "sha256": "f77d673a98315e0970a48109701b6da0158c43ffda5e9189be9ae8527e3de3cf",
+      "vermagic": "4.19.325-goyawifi+ SMP preempt mod_unload modversions ARMv7 p2v8",
+      "depends": "btmrvl",
+      "firmware": "mrvl/sd8997_uapsta.bin\nmrvl/sd8897_uapsta.bin\nmrvl/sd8887_uapsta.bin\nmrvl/sd8797_uapsta.bin\nmrvl/sd8777_uapsta.bin\nmrvl/sd8787_uapsta.bin\nmrvl/sd8688.bin\nmrvl/sd8688_helper.bin"
+    },
+    "modules/coda.ko": {
+      "bytes": 109212,
+      "sha256": "47c0616d62c7407027f1f40b7fa4c880334254ac848b16602c66671d864ccd24",
+      "vermagic": "4.19.325-goyawifi+ SMP preempt mod_unload modversions ARMv7 p2v8",
+      "depends": "v4l2-mem2mem",
+      "firmware": ""
+    },
+    "modules/v4l2-mem2mem.ko": {
+      "bytes": 28628,
+      "sha256": "39ccb6161b88ddcb9e52dd23d4915bce98dfd4787927a944257c061716cf2e26",
+      "vermagic": "4.19.325-goyawifi+ SMP preempt mod_unload modversions ARMv7 p2v8",
+      "depends": "",
+      "firmware": ""
+    },
+    "modules/mwifiex.ko": {
+      "bytes": 337164,
+      "sha256": "9cd7703d641afab7f8fb3d4ab62e5b44e38ec66b94b6eafd3cfc4074210ad20d",
+      "vermagic": "4.19.325-goyawifi+ SMP preempt mod_unload modversions ARMv7 p2v8",
+      "depends": "",
+      "firmware": ""
+    },
+    "modules/mwifiex_sdio.ko": {
+      "bytes": 49016,
+      "sha256": "9f85ed841534db79f48f1cc99ea2dea31ede7b4174c3f58a6a6f15ffe3d764a4",
+      "vermagic": "4.19.325-goyawifi+ SMP preempt mod_unload modversions ARMv7 p2v8",
+      "depends": "mwifiex",
+      "firmware": "mrvl/sd8997_uapsta.bin\nmrvl/sd8887_uapsta.bin\nmrvl/sd8897_uapsta.bin\nmrvl/sd8797_uapsta.bin\nmrvl/sd8787_uapsta.bin\nmrvl/sd8786_uapsta.bin\nmrvl/sd8777_uapsta.bin"
+    }
+  }
+}
